@@ -29,3 +29,30 @@ Upstream's options (`buildSrc/source-sets-conventions.gradle.kts`, `CompilerOpti
 `internal/Tagged.kt` is an error), and the opt-ins `kotlin.ExperimentalMultiplatform`,
 `kotlin.ExperimentalSubclassOptIn`, `kotlinx.serialization.{Internal,Sealed,Experimental}SerializationApi`;
 JSON also opts in to `CoreFriendModuleApi` and `JsonFriendModuleApi`.
+
+## DotKt formats primitives the .NET way
+
+DotKt deliberately renders `Boolean.toString()` as `True`/`False` and `4.0.toString()` as `4`
+(dotkt `docs/dotkt-semantics.md` §5). The first CI smoke run printed `"watched":True`, which is invalid
+JSON; the round trip still passed only because the lexer accepts it.
+
+- Fixed in common code (the only upstream change): `Composer.print(Boolean)` in
+  `formats/json/commonMain/.../internal/Composers.kt` and `JsonPrimitive(Boolean?)` in `JsonElement.kt`
+  write `"true"`/`"false"` directly. The output is unchanged on every other platform.
+- Not changed: a `Double` such as `4.0` is written as `4`, and `JsonPrimitive(4.0).content` is `"4"`. That
+  is valid JSON and decodes back to the same `Double`, but the text differs from JVM output (golden-file
+  tests or string comparisons will see it). Large and small values use .NET's `E+NN` notation, which is
+  also valid JSON.
+- Watch for the same issue in other ported libraries that build text from `Boolean`/`Double` with
+  `toString()` or string templates (ktor's URL/header building, for example).
+
+## Consuming the packages (for ktor-client and others)
+
+```sh
+gh release download ci-clr-dotkt -R BierDav/kotlinx.serialization -p '*.nupkg' -D packages
+```
+
+Add `packages/` as a local NuGet source next to the DotKt feed, and reference
+`DotKtX.Kotlinx.Serialization.Json` (and `.Core`) at `1.13.0-bierdav.<run>`. The compiler plugin package comes in as a
+dependency of Core and registers itself through `buildTransitive`. Consumers need the same DotKt SDK (0.9.37,
+Kotlin 2.4.21).
