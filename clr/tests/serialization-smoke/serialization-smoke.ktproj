@@ -1,0 +1,12 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <!-- Runs @Serializable classes compiled by the plugin in kotc against the CLR Core and Json builds. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DotKtKotcOptions>-opt-in=kotlinx.serialization.ExperimentalSerializationApi</DotKtKotcOptions>
+  </PropertyGroup>
+  <Import Project="../../eng/SerializationCompilerPlugin.targets" />
+  <ItemGroup>
+    <ProjectReference Include="../../src/Core/Core.ktproj" />
+    <ProjectReference Include="../../src/Json/Json.ktproj" />
+  </ItemGroup>
+</Project>

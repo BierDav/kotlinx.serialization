@@ -1,0 +1,28 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <!-- Upstream core/commonMain is compiled unchanged; clrMain/ holds the CLR actuals. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>$(DotKtXSerializationCoreName)</AssemblyName>
+    <PackageId>$(DotKtXSerializationCoreName)</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>$(DotKtXSerializationVersion)</Version>
+    <Authors>BierDav,JetBrains</Authors>
+    <Description>CLR port of kotlinx.serialization core $(KotlinxSerializationUpstreamVersion) for DotKt.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <DotKtKotcOptions>$(DotKtXSerializationKotcOptions)</DotKtKotcOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <KotlinCompile Include="$(KotlinxSerializationRoot)core/commonMain/src/**/*.kt" />
+    <DotKtCommon Include="$(KotlinxSerializationRoot)core/commonMain/src/**/*.kt" />
+  </ItemGroup>
+
+  <!-- Upstream builds core with the serialization plugin. -->
+  <Import Project="../../eng/SerializationCompilerPlugin.targets" />
+
+  <ItemGroup>
+    <!-- Becomes a package dependency, so consumers compile @Serializable classes with the plugin. -->
+    <ProjectReference Include="../Compiler/Compiler.proj" />
+    <None Include="../../../LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

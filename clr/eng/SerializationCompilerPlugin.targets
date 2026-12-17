@@ -1,0 +1,28 @@
+<Project>
+  <!-- The kotlinx.serialization compiler is the upstream Kotlin JVM plugin JAR, executed inside kotc.
+       It must match the Kotlin compiler embedded in DotKt.Toolchain ($(DotKtKotlinVersion)). -->
+  <PropertyGroup>
+    <SerializationCompilerPluginVersion>2.4.21</SerializationCompilerPluginVersion>
+    <SerializationCompilerPluginSha256>63B381018A7D45221795D18301150FB80A1D00F30AAE7BE0550AB86F9DDD0CE8</SerializationCompilerPluginSha256>
+    <SerializationCompilerPluginFileName>kotlin-serialization-compiler-plugin-embeddable-$(SerializationCompilerPluginVersion).jar</SerializationCompilerPluginFileName>
+    <SerializationCompilerPluginUrl>https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-serialization-compiler-plugin-embeddable/$(SerializationCompilerPluginVersion)/$(SerializationCompilerPluginFileName)</SerializationCompilerPluginUrl>
+    <SerializationCompilerPluginDir>$(MSBuildThisFileDirectory)../artifacts/compiler-plugin/</SerializationCompilerPluginDir>
+    <SerializationCompilerPluginPath>$([System.IO.Path]::GetFullPath('$(SerializationCompilerPluginDir)$(SerializationCompilerPluginFileName)'))</SerializationCompilerPluginPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DotKtCompilerPlugin Include="$(SerializationCompilerPluginPath)" />
+  </ItemGroup>
+
+  <!-- Fetch before kotc arguments are written (they hash the JAR). -->
+  <Target Name="FetchSerializationCompilerPlugin" BeforeTargets="DotKtComputeCompileOptions;GenerateNuspec"
+          Condition="!Exists('$(SerializationCompilerPluginPath)')">
+    <DownloadFile SourceUrl="$(SerializationCompilerPluginUrl)" DestinationFolder="$(SerializationCompilerPluginDir)" Retries="2" />
+    <GetFileHash Files="$(SerializationCompilerPluginPath)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_SerializationCompilerPluginActualSha256" />
+    </GetFileHash>
+    <Delete Files="$(SerializationCompilerPluginPath)" Condition="'$(_SerializationCompilerPluginActualSha256)' != '$(SerializationCompilerPluginSha256)'" />
+    <Error Condition="'$(_SerializationCompilerPluginActualSha256)' != '$(SerializationCompilerPluginSha256)'"
+           Text="SHA-256 mismatch for $(SerializationCompilerPluginUrl): $(_SerializationCompilerPluginActualSha256)" />
+  </Target>
+</Project>

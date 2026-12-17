@@ -1,0 +1,26 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <!-- Upstream formats/json/commonMain is compiled unchanged; clrMain/ holds the CLR actuals. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>$(DotKtXSerializationJsonName)</AssemblyName>
+    <PackageId>$(DotKtXSerializationJsonName)</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>$(DotKtXSerializationVersion)</Version>
+    <Authors>BierDav,JetBrains</Authors>
+    <Description>CLR port of kotlinx.serialization JSON $(KotlinxSerializationUpstreamVersion) for DotKt.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <DotKtKotcOptions>$(DotKtXSerializationKotcOptions) -opt-in=kotlinx.serialization.internal.CoreFriendModuleApi -opt-in=kotlinx.serialization.json.internal.JsonFriendModuleApi</DotKtKotcOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <KotlinCompile Include="$(KotlinxSerializationRoot)formats/json/commonMain/src/**/*.kt" />
+    <DotKtCommon Include="$(KotlinxSerializationRoot)formats/json/commonMain/src/**/*.kt" />
+  </ItemGroup>
+
+  <Import Project="../../eng/SerializationCompilerPlugin.targets" />
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.ktproj" />
+    <None Include="../../../LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -59,7 +59,8 @@ public sealed class JsonPrimitive : JsonElement() {
 /** Creates a [JsonPrimitive] from the given boolean. */
 public fun JsonPrimitive(value: Boolean?): JsonPrimitive {
     if (value == null) return JsonNull
-    return JsonLiteral(value, isString = false)
+    // DotKt (CLR) renders Boolean.toString() as "True"/"False"; JSON needs the lowercase literals.
+    return JsonLiteral(if (value) "true" else "false", isString = false)
 }
 
 /** Creates a [JsonPrimitive] from the given number. */

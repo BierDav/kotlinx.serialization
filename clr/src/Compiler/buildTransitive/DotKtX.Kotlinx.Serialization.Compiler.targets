@@ -1,0 +1,19 @@
+<Project>
+  <!-- Registers the kotlinx.serialization compiler plugin shipped in this package with kotc. -->
+  <PropertyGroup>
+    <_DotKtXSerializationCompilerDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../tools/'))</_DotKtXSerializationCompilerDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <_DotKtXSerializationCompilerPlugin Include="$(_DotKtXSerializationCompilerDir)kotlin-serialization-compiler-plugin-embeddable-*.jar" />
+    <DotKtCompilerPlugin Include="@(_DotKtXSerializationCompilerPlugin)" />
+  </ItemGroup>
+
+  <!-- The plugin works only with the Kotlin compiler version it was built for. -->
+  <Target Name="DotKtXCheckSerializationCompilerVersion" BeforeTargets="DotKtComputeCompileOptions">
+    <PropertyGroup>
+      <_DotKtXSerializationCompilerVersion>@(_DotKtXSerializationCompilerPlugin->'%(Filename)'->Replace('kotlin-serialization-compiler-plugin-embeddable-', ''))</_DotKtXSerializationCompilerVersion>
+    </PropertyGroup>
+    <Error Condition="'$(DotKtKotlinVersion)' != '' and '$(_DotKtXSerializationCompilerVersion)' != '$(DotKtKotlinVersion)'"
+           Text="The serialization compiler plugin $(_DotKtXSerializationCompilerVersion) in DotKtX.Kotlinx.Serialization.Compiler needs Kotlin $(_DotKtXSerializationCompilerVersion), but this DotKt SDK embeds Kotlin $(DotKtKotlinVersion)." />
+  </Target>
+</Project>
