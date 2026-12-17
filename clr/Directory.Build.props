@@ -19,7 +19,7 @@
     <DotKtXSerializationVersion>$(DotKtXSerializationVersionPrefix)-$(DotKtXSerializationVersionSuffix)</DotKtXSerializationVersion>
 
     <!-- Upstream kotlinx.serialization compiler options (buildSrc/source-sets-conventions.gradle.kts). -->
-    <DotKtXSerializationKotcOptions>-Xexpect-actual-classes -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.ExperimentalSubclassOptIn -opt-in=kotlinx.serialization.InternalSerializationApi -opt-in=kotlinx.serialization.SealedSerializationApi -opt-in=kotlinx.serialization.ExperimentalSerializationApi</DotKtXSerializationKotcOptions>
+    <DotKtXSerializationKotcOptions>-Xexpect-actual-classes -Xreturn-value-checker=full -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.ExperimentalSubclassOptIn -opt-in=kotlinx.serialization.InternalSerializationApi -opt-in=kotlinx.serialization.SealedSerializationApi -opt-in=kotlinx.serialization.ExperimentalSerializationApi</DotKtXSerializationKotcOptions>
 
     <KotlinxSerializationRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</KotlinxSerializationRoot>
   </PropertyGroup>
