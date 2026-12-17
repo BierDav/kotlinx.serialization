@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+  <!-- Packs the Kotlin serialization compiler plugin (an upstream JVM JAR that kotc runs) with targets that
+       register it for every project that references DotKtX.Kotlinx.Serialization.Core. The package has no assembly. -->
+  <Import Project="../../eng/SerializationCompilerPlugin.targets" />
+  <PropertyGroup>
+    <PackageId>$(DotKtXSerializationCompilerName)</PackageId>
+    <IsPackable>true</IsPackable>
+    <!-- Versioned with the plugin, which must match the Kotlin compiler embedded in DotKt.Toolchain. -->
+    <Version>$(SerializationCompilerPluginVersion)-$(DotKtXSerializationVersionSuffix)</Version>
+    <Authors>BierDav,JetBrains</Authors>
+    <Description>The Kotlin serialization compiler plugin $(SerializationCompilerPluginVersion) for DotKt, registered for kotc through buildTransitive.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(SerializationCompilerPluginPath)" Pack="true" PackagePath="tools/" Visible="false" />
+    <None Include="buildTransitive/DotKtX.Kotlinx.Serialization.Compiler.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="../../../LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Target Name="FetchSerializationCompilerPluginForPack" BeforeTargets="_GetPackageFiles" DependsOnTargets="FetchSerializationCompilerPlugin" />
+</Project>

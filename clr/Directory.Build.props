@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages/</PackageOutputPath>
+
+    <!-- Assembly/package names: "DotKtX." + the PascalCase Kotlin root package (as in tmyt/dotktx.compose). -->
+    <DotKtXSerializationCoreName>DotKtX.Kotlinx.Serialization.Core</DotKtXSerializationCoreName>
+    <DotKtXSerializationJsonName>DotKtX.Kotlinx.Serialization.Json</DotKtXSerializationJsonName>
+    <DotKtXSerializationCompilerName>DotKtX.Kotlinx.Serialization.Compiler</DotKtXSerializationCompilerName>
+
+    <!-- Upstream kotlinx.serialization tag this port compiles (sources: ../core, ../formats/json). -->
+    <KotlinxSerializationUpstreamVersion>1.13.0</KotlinxSerializationUpstreamVersion>
+    <DotKtXSerializationVersionPrefix>1.13.0</DotKtXSerializationVersionPrefix>
+    <DotKtXSerializationVersionSuffix Condition="'$(DotKtXSerializationVersionSuffix)' == ''">dev</DotKtXSerializationVersionSuffix>
+    <DotKtXSerializationVersion>$(DotKtXSerializationVersionPrefix)-$(DotKtXSerializationVersionSuffix)</DotKtXSerializationVersion>
+
+    <!-- Upstream kotlinx.serialization compiler options (buildSrc/source-sets-conventions.gradle.kts). -->
+    <DotKtXSerializationKotcOptions>-Xexpect-actual-classes -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.ExperimentalSubclassOptIn -opt-in=kotlinx.serialization.InternalSerializationApi -opt-in=kotlinx.serialization.SealedSerializationApi -opt-in=kotlinx.serialization.ExperimentalSerializationApi</DotKtXSerializationKotcOptions>
+
+    <KotlinxSerializationRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</KotlinxSerializationRoot>
+  </PropertyGroup>
+</Project>
