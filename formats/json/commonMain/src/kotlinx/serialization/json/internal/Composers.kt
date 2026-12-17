@@ -38,7 +38,8 @@ internal open class Composer(@JvmField internal val writer: InternalJsonWriter) 
     open fun print(v: Short) = writer.writeLong(v.toLong())
     open fun print(v: Int) = writer.writeLong(v.toLong())
     open fun print(v: Long) = writer.writeLong(v)
-    open fun print(v: Boolean) = writer.write(v.toString())
+    // DotKt (CLR) renders Boolean.toString() as "True"/"False"; JSON needs the lowercase literals.
+    open fun print(v: Boolean) = writer.write(if (v) "true" else "false")
     open fun printQuoted(value: String) = writer.writeQuoted(value)
 }
 

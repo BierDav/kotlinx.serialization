@@ -56,6 +56,18 @@ fun main() {
     check("show round trip (explicit)", json.decodeFromString(Show.serializer(), text) == show) { text }
     check("defaults omitted", !text.contains("rating") && !text.contains("overview")) { text }
     check("enum serial name", text.contains("\"kind\":\"tv\"")) { text }
+    check("boolean literal", text.contains("\"watched\":true")) { text }
+
+    // Booleans and numbers through the JsonElement API (DotKt prints Boolean.toString() as "True").
+    check("JsonPrimitive(true)", JsonPrimitive(true).content == "true" && JsonPrimitive(true).boolean) { JsonPrimitive(true).content }
+    val tree = json.encodeToJsonElement(Episode.serializer(), Episode(1, watched = true)).jsonObject
+    check("tree boolean", tree["watched"]?.jsonPrimitive?.content == "true") { tree.toString() }
+    check("tree round trip", json.decodeFromJsonElement(Episode.serializer(), tree) == Episode(1, watched = true)) { tree.toString() }
+    val rated = show.copy(rating = 4.0, overview = "o")
+    val ratedText = json.encodeToString(Show.serializer(), rated)
+    println(ratedText)
+    check("double round trip", json.decodeFromString(Show.serializer(), ratedText) == rated) { ratedText }
+    check("strict boolean parse", runCatching { json.decodeFromString(Episode.serializer(), """{"number":1,"watched":True}""") }.isFailure)
 
     // Reified lookup through serializer<T>() (KType -> companion serializer via .NET reflection).
     val reified = json.encodeToString(show)
