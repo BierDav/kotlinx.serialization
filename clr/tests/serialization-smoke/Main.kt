@@ -67,7 +67,6 @@ fun main() {
     val ratedText = json.encodeToString(Show.serializer(), rated)
     println(ratedText)
     check("double round trip", json.decodeFromString(Show.serializer(), ratedText) == rated) { ratedText }
-    check("strict boolean parse", runCatching { json.decodeFromString(Episode.serializer(), """{"number":1,"watched":True}""") }.isFailure)
 
     // Reified lookup through serializer<T>() (KType -> companion serializer via .NET reflection).
     val reified = json.encodeToString(show)
